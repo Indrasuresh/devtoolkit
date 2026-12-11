@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 
-type ToolId = 'json' | 'base64' | 'url' | 'uuid' | 'diff'
+type ToolId = 'json' | 'base64' | 'url' | 'uuid' | 'diff'  | 'case'  | 'counter'  | 'html'
 type Tool = { id: ToolId; name: string; description: string; icon: string }
 
 const tools: Tool[] = [
@@ -9,6 +9,9 @@ const tools: Tool[] = [
   { id: 'url', name: 'URL Encoder', description: 'Encode or decode URL components.', icon: '↗' },
   { id: 'uuid', name: 'UUID Generator', description: 'Generate unique version 4 identifiers.', icon: '＃' },
   { id: 'diff', name: 'Text Diff', description: 'Compare two text blocks line by line.', icon: '≠' },
+  { id: 'case', name: 'Text Case Converter',  description: 'Convert text into different letter cases.', icon: 'Aa' },
+  { id: 'counter', name: 'Word Counter',  description: 'Count words and characters.', icon: '123' },
+  { id: 'html', name: 'HTML Entity Tool',  description: 'Encode and decode HTML entities.', icon: '</>' },
 ]
 
 const sample = '{\n  "project": "DevToolkit",\n  "version": 1,\n  "features": ["format", "validate", "minify"]\n}'
@@ -36,7 +39,24 @@ function App() {
         result = notice === 'decode' ? decodeURIComponent(input) : encodeURIComponent(input)
       } else if (active === 'uuid') {
         result = Array.from({ length: 5 }, () => crypto.randomUUID()).join('\n')
-      } else {
+      } else if (active === 'case') {
+        result = input.toUpperCase()
+      } else if (active === 'counter') {
+        const words = input.trim()
+        ? input.trim().split(/\s+/).length : 0
+          result = `Words: ${words}
+        Characters: ${input.length}
+        Characters without spaces: ${input.replace(/\s/g, '').length}
+        Lines: ${input ? input.split(/\r\n|\r|\n/).length : 0}
+        Paragraphs: ${input.trim() ? input.trim().split(/\n\s*\n/).length : 0}`
+      }  else if (active === 'html') {
+          result = input
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;')
+      }else {
         const a = input.split('\n'), b = second.split('\n')
         const max = Math.max(a.length, b.length)
         result = Array.from({ length: max }, (_, i) => {
