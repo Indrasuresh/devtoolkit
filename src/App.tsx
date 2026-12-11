@@ -80,7 +80,7 @@ function App() {
     <header className="topbar">
       <a className="brand" href="#"><span className="brand-mark">D</span> DevToolkit</a>
       <span className="top-note">Free tools · Runs in your browser</span>
-      <a className="github" href="https://github.com/new" target="_blank" rel="noreferrer">Publish on GitHub ↗</a>
+      <a className="github" href="https://github.com/Indrasuresh/devtoolkit" target="_blank" rel="noreferrer">View on GitHub ↗</a>
     </header>
 
     <main>
